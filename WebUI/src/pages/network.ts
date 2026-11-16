@@ -1,4 +1,5 @@
 import { createGrid, GridOptions, ColDef, GridApi, ModuleRegistry, AllCommunityModule } from "ag-grid-community";
+import { getRowHeight } from "../rowheight";
 import { Snapshot } from "../api";
 import { t, agLocale } from "../i18n";
 
@@ -48,6 +49,7 @@ function monoCell(p: { value: string }): HTMLElement {
 }
 
 const adaptersOptions: GridOptions = {
+  rowHeight: getRowHeight(),
   columnDefs: adapterCols,
   rowData: [],
   autoSizeStrategy: { type: 'fitGridWidth' },
@@ -60,6 +62,7 @@ const adaptersOptions: GridOptions = {
 };
 
 const historyOptions: GridOptions = {
+  rowHeight: getRowHeight(),
   columnDefs: historyCols,
   rowData: [],
   defaultColDef: { sortable: false, resizable: true },

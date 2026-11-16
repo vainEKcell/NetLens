@@ -74,7 +74,7 @@ public partial class App : Application
         }
         else
         {
-            var page = spikeArg != null && spikeArg.Length > 7 ? spikeArg[8..] : "overview";
+            var page = spikeArg != null && spikeArg.Length > 7 ? spikeArg[8..] : "home"; // 默认进首页仪表盘；--spike:overview 等仍可直达
             main = new SpikeWindow(vm, page, wantTopmost);
         }
         MainWindow = main;

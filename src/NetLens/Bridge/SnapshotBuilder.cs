@@ -79,6 +79,7 @@ public sealed class SnapshotBuilder
                 theme = _vm.Settings.Theme,
                 closeAction = _vm.Settings.CloseAction,
                 minimizeAction = _vm.Settings.MinimizeAction,
+                rowHeight = _vm.Settings.RowHeight,
                 baselineDays = _vm.Settings.BaselineRetentionDays,
                 evidenceDays = _vm.Settings.EvidenceRetentionDays,
                 evidenceCap = _vm.Settings.EvidenceMaxSizeMB,

@@ -158,6 +158,10 @@ public sealed class UiBridge
                     _vm.Settings.MinimizeAction = root.GetProperty("value").GetString() ?? _vm.Settings.MinimizeAction;
                     _vm.Settings.Save();
                     break;
+                case "setRowHeight":
+                    _vm.Settings.RowHeight = root.GetProperty("value").GetInt32();
+                    _vm.Settings.Save();
+                    break;
                 case "setBaselineDays":
                     _vm.SetBaselineRetention(root.GetProperty("value").GetInt32());
                     break;

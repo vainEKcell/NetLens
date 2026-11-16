@@ -2,6 +2,7 @@ import { createGrid, GridOptions, ColDef, ModuleRegistry, AllCommunityModule } f
 import { Snapshot, OverviewRow, fmtSpeed, fmtBytes, riskClass, sendCommand } from "../api";
 import { t, agLocale } from "../i18n";
 import { mountSortControl } from "../sortctl";
+import { getRowHeight } from "../rowheight";
 import { show as showMenu } from "../menu";
 import "./../styles.css";
 
@@ -84,9 +85,10 @@ function nameCell(params: { value: string; data?: OverviewRow }): HTMLElement {
 const gridOptions: GridOptions = {
   columnDefs,
   rowData: [],
-  // 列头点击排序已由页头排序控件承担（总览专属），此处禁用避免双入口
+  // 表头点击排序（三态循环）与页头排序控件共享同一 sortModel，双向同步
   autoSizeStrategy: { type: 'fitGridWidth' },
-  defaultColDef: { sortable: false, resizable: true },
+  rowHeight: getRowHeight(),
+  defaultColDef: { sortable: true, resizable: true },
   getLocaleText: (p: { key: string; defaultValue: string }) => { const l = agLocale(); return l[p.key] ?? p.defaultValue; },
   rowSelection: { mode: "singleRow", checkboxes: false },
   suppressCellFocus: true,

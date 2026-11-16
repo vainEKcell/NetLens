@@ -37,8 +37,16 @@ export const TOUR_GROUPS: Record<string, TourStep[]> = {
       page: "overview", selector: "#sidebar",
       title: { zh: "动态菜单", en: "The navigation menu" },
       text: {
-        zh: "侧栏是<b>动态菜单</b>：总览看进程流量；流量去向看远端服务器排行；DNS 安全查劫持；监听端口看对外服务；事件流是实时流水；拦截名单管理防火墙规则；网络配置 / 网络体检查网络本身；设置调整语言与主题；使用指南是详细手册。",
-        en: "The sidebar is the <b>navigation menu</b>: Overview for per-process traffic; Traffic for remote rankings; DNS Security for hijack detection; Ports for listening services; Events for the live stream; Blocking for firewall rules; Network / Net check for the network itself; Settings for language and theme; the User Guide is the full manual.",
+        zh: "侧栏是<b>动态菜单</b>：首页总览全局状态；总览看进程流量；流量去向看远端服务器排行；DNS 安全查劫持；监听端口看对外服务；事件流是实时流水；拦截名单管理防火墙规则；网络配置 / 网络体检查网络本身；设置调整语言与主题；使用指南是详细手册。",
+        en: "The sidebar is the <b>navigation menu</b>: Home gathers global status; Overview for per-process traffic; Traffic for remote rankings; DNS Security for hijack detection; Ports for listening services; Events for the live stream; Blocking for firewall rules; Network / Net check for the network itself; Settings for language and theme; the User Guide is the full manual.",
+      },
+    },
+    {
+      page: "overview", selector: ".sort-ctl",
+      title: { zh: "表格排序（所有数据页通用）", en: "Sorting tables (works on every data page)" },
+      text: {
+        zh: "所有数据表格都支持排序：<b>点击列名</b>循环切换 升序 → 降序 → 取消，激活的列名会亮起并在底部出现指示线；页头的<b>排序控件</b>（列下拉 + 方向按钮）可一键按指定列排。实时流水类页面（DNS 安全 / 网络配置）为保持事件顺序不提供表头排序。",
+        en: "Every data table sorts: <b>click a column header</b> to cycle ascending → descending → none; the active column lights up with an underline. The <b>sort control</b> in the page head (column dropdown + direction button) sorts by a chosen column in one click. Live-stream pages (DNS Security / Network) keep event order and skip header sorting.",
       },
     },
     {

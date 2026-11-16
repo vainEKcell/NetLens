@@ -1,4 +1,5 @@
 import { createGrid, GridOptions, ColDef, ModuleRegistry, AllCommunityModule } from "ag-grid-community";
+import { getRowHeight } from "../rowheight";
 import { Snapshot } from "../api";
 import { t, agLocale, lang } from "../i18n";
 
@@ -20,15 +21,17 @@ const streamCols: ColDef[] = [
     } },
   { headerName: t("dns.col.ips"), headerValueGetter: () => t("dns.col.ips"), field: "ips", flex: 1.2, cellClass: "text-dim" },
   { headerName: t("dns.col.note"), headerValueGetter: () => t("dns.col.note"), field: "alertText", flex: 1.3,
+    wrapText: true, autoHeight: true, // 警告文本完整换行显示，行高随内容自适应
     cellClass: (p) => (p.value ? "risk-low" : "text-dim"),
     valueFormatter: (p) => (p.value ? String(p.value) : "—") },
 ];
 
 const dohCols: ColDef[] = [
   { headerName: t("dns.col.domain"), headerValueGetter: () => t("dns.col.domain"), field: "Domain", width: 170 },
-  { headerName: t("dns.col.local"), headerValueGetter: () => t("dns.col.local"), field: "LocalIps", flex: 1.1 },
-  { headerName: t("dns.col.ref"), headerValueGetter: () => t("dns.col.ref"), field: "RefIps", flex: 1.1, cellClass: "text-dim" },
+  { headerName: t("dns.col.local"), headerValueGetter: () => t("dns.col.local"), field: "LocalIps", flex: 1.1, wrapText: true, autoHeight: true },
+  { headerName: t("dns.col.ref"), headerValueGetter: () => t("dns.col.ref"), field: "RefIps", flex: 1.1, cellClass: "text-dim", wrapText: true, autoHeight: true },
   { headerName: t("dns.col.verdict"), headerValueGetter: () => t("dns.col.verdict"), field: "Verdict", flex: 1,
+    wrapText: true, autoHeight: true, // 交叉验证结论完整换行显示，不再被单行截断
     cellClass: (p) => verdictClassByRisk(p.data?.RiskByte ?? 0) },
 ];
 
@@ -72,6 +75,7 @@ export function render(root: HTMLElement): void {
     </div>`;
   rootEl = root;
   streamApi = createGrid(document.getElementById("dns-stream")!, {
+    rowHeight: getRowHeight(),
     columnDefs: streamCols, rowData: [],
     autoSizeStrategy: { type: 'fitGridWidth' },
   defaultColDef: { sortable: false, resizable: true },
@@ -80,6 +84,7 @@ export function render(root: HTMLElement): void {
   cellFadeDuration: 0, getRowId: (p) => String(p.data.__i),
   } as GridOptions);
   dohApi = createGrid(document.getElementById("doh-grid")!, {
+    rowHeight: getRowHeight(),
     columnDefs: dohCols, rowData: [],
     defaultColDef: { sortable: false, resizable: true },
     getLocaleText: (p: { key: string; defaultValue: string }) => { const l = agLocale(); return l[p.key] ?? p.defaultValue; },

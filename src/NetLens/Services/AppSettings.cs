@@ -27,6 +27,9 @@ public sealed class AppSettings
     /// 最小化按钮的行为：tray（缩入系统托盘，任务栏不保留）/ taskbar（最小化到任务栏，图标保留）
     public string MinimizeAction { get; set; } = "tray";
 
+    /// 表格行高档位（px）：30 紧凑 / 34 标准 / 44 宽松
+    public int RowHeight { get; set; } = 34;
+
     /// 用户允许名单（SoftwareIdentity 键）。处置层：用户的信任决定优先于引擎判定。
     public List<string> TrustedIdentityKeys { get; set; } = new();
     /// 允许名单的展示名（键 → 名称）

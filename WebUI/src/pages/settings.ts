@@ -37,9 +37,16 @@ export function render(root: HTMLElement): void {
               <option value="tray">${t("set.minimize.tray")}</option>
               <option value="taskbar">${t("set.minimize.taskbar")}</option>
             </select>
+            <span class="k">${t("set.rowheight")}</span>
+            <select id="set-rowh">
+              <option value="30">${t("set.rowheight.30")}</option>
+              <option value="34">${t("set.rowheight.34")}</option>
+              <option value="44">${t("set.rowheight.44")}</option>
+            </select>
           </div>
           <div class="hint">${t("set.close.hint")}</div>
           <div class="hint">${t("set.minimize.hint")}</div>
+          <div class="hint">${t("set.rowheight.hint")}</div>
           <div class="hint">${t("set.lang.hint")}</div>
         </div>
 
@@ -134,6 +141,8 @@ export function render(root: HTMLElement): void {
     sendCommand("setCloseAction", { value: (e.target as HTMLSelectElement).value });
   (document.getElementById("set-min") as HTMLSelectElement).onchange = (e) =>
     sendCommand("setMinimizeAction", { value: (e.target as HTMLSelectElement).value });
+  (document.getElementById("set-rowh") as HTMLSelectElement).onchange = (e) =>
+    sendCommand("setRowHeight", { value: parseInt((e.target as HTMLSelectElement).value, 10) });
   (document.getElementById("set-baseline") as HTMLSelectElement).onchange = (e) =>
     sendCommand("setBaselineDays", { value: parseInt((e.target as HTMLSelectElement).value, 10) });
   (document.getElementById("set-evidence") as HTMLSelectElement).onchange = (e) =>
@@ -171,7 +180,7 @@ export function onSnapshot(s: Snapshot): void {
   if (!rootEl) return;
   renderUpdate(s.update); // 更新状态每次快照都渲染（自带去重门），必须在设置项早退门之前
   const st = s.settings;
-  const state = JSON.stringify([st.language, st.theme, st.closeAction, st.minimizeAction, st.baselineDays, st.evidenceDays, st.evidenceCap, st.baselinePaused, st.hideLoopback]);
+  const state = JSON.stringify([st.language, st.theme, st.closeAction, st.minimizeAction, st.rowHeight, st.baselineDays, st.evidenceDays, st.evidenceCap, st.baselinePaused, st.hideLoopback]);
   if (state === lastSettingsApplied) return;
   lastSettingsApplied = state;
 
@@ -179,12 +188,15 @@ export function onSnapshot(s: Snapshot): void {
   const theme = document.getElementById("set-theme") as HTMLSelectElement;
   const closeSel = document.getElementById("set-close") as HTMLSelectElement;
   const minSel = document.getElementById("set-min") as HTMLSelectElement;
+  const rowhSel = document.getElementById("set-rowh") as HTMLSelectElement;
   if (document.activeElement !== lang) lang.value = st.language;
   if (document.activeElement !== theme) theme.value = st.theme;
   if (document.activeElement !== closeSel && ["ask", "exit", "tray"].includes(st.closeAction))
     closeSel.value = st.closeAction;
   if (document.activeElement !== minSel && ["tray", "taskbar"].includes(st.minimizeAction))
     minSel.value = st.minimizeAction;
+  if (document.activeElement !== rowhSel && [30, 34, 44].includes(st.rowHeight))
+    rowhSel.value = String(st.rowHeight);
 
   const bl = document.getElementById("set-baseline") as HTMLSelectElement;
   const ev = document.getElementById("set-evidence") as HTMLSelectElement;

@@ -1,4 +1,5 @@
 import { createGrid, GridOptions, ColDef, GridApi, ModuleRegistry, AllCommunityModule } from "ag-grid-community";
+import { getRowHeight } from "../rowheight";
 import { Snapshot, sendCommand } from "../api";
 import { t, agLocale } from "../i18n";
 
@@ -26,6 +27,7 @@ const gridOptions: GridOptions = {
   columnDefs: cols,
   rowData: [],
   autoSizeStrategy: { type: 'fitGridWidth' },
+  rowHeight: getRowHeight(),
   defaultColDef: { sortable: true, resizable: true },
   getLocaleText: (p: { key: string; defaultValue: string }) => { const l = agLocale(); return l[p.key] ?? p.defaultValue; },
   suppressCellFocus: true,

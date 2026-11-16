@@ -2,6 +2,7 @@ import { createGrid, GridOptions, ColDef, ModuleRegistry, AllCommunityModule } f
 import { Snapshot, sendCommand } from "../api";
 import { t, agLocale } from "../i18n";
 import { mountSortControl } from "../sortctl";
+import { getRowHeight } from "../rowheight";
 import { show as showMenu } from "../menu";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
@@ -38,7 +39,8 @@ const gridOptions: GridOptions = {
   columnDefs: cols,
   rowData: [],
   autoSizeStrategy: { type: 'fitGridWidth' },
-  defaultColDef: { sortable: false, resizable: true },
+  rowHeight: getRowHeight(),
+  defaultColDef: { sortable: true, resizable: true },
   getLocaleText: (p: { key: string; defaultValue: string }) => { const l = agLocale(); return l[p.key] ?? p.defaultValue; },
   suppressCellFocus: true,
   cellFlashDuration: 0,

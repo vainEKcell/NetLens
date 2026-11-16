@@ -3,7 +3,7 @@ export type Lang = "zh" | "en";
 
 const zh: Record<string, string> = {
   // 导航
-  "nav.overview": "总览", "nav.destinations": "流量去向", "nav.dns": "DNS 安全",
+  "nav.home": "首页", "nav.overview": "总览", "nav.destinations": "流量去向", "nav.dns": "DNS 安全",
   "nav.ports": "监听端口", "nav.events": "事件流", "nav.blocking": "拦截名单",
   "nav.network": "网络配置", "nav.netcheck": "网络体检", "nav.settings": "设置",
   // 顶栏
@@ -91,6 +91,8 @@ const zh: Record<string, string> = {
   "set.close.hint": "选择“最小化到系统托盘”后，监控在后台继续运行，可随时从托盘图标恢复界面。",
   "set.minimize": "最小化按钮", "set.minimize.tray": "缩入系统托盘（任务栏不保留）", "set.minimize.taskbar": "最小化到任务栏（图标保留）",
   "set.minimize.hint": "选择“缩入系统托盘”后，点最小化窗口将隐藏到托盘，从托盘图标恢复；选择任务栏模式则像常规程序一样在任务栏保留图标。",
+  "set.rowheight": "表格行高", "set.rowheight.30": "紧凑", "set.rowheight.34": "标准", "set.rowheight.44": "宽松",
+  "set.rowheight.hint": "调整所有数据表格的行高；长文本（如 DNS 体检结论）在任意档位下都会自动换行完整显示。",
   // 使用教程
   "nav.guide": "使用指南",
   "guide.title": "使用指南",
@@ -133,6 +135,16 @@ const zh: Record<string, string> = {
   "ph.sub": "功能当前仍可通过启动 NetLens 时不加 --spike 参数使用完整 WPF 界面",
   // AG Grid
   "sort.label": "排序",
+  "sort.cycle": "切换排序方向（升序 / 降序 / 取消）",
+  // 首页仪表盘
+  "home.title": "首页", "home.sub": "全局状态总集——点击任意卡片进入对应页面",
+  "home.risk": "风险概览", "home.inFocus": "项值得关注", "home.processes": "个进程",
+  "home.traffic": "实时流量", "home.session": "会话累计",
+  "home.dns": "DNS 安全", "home.dns.ok": "近期解析无劫持异常", "home.dns.scanned": "解析样本",
+  "home.network": "网络", "home.gateway": "网关",
+  "home.blocking": "拦截名单", "home.blockedRules": "条拦截规则", "home.trustedN": "允许名单",
+  "home.events": "最近事件", "home.none": "暂无事件",
+  "home.health": "健康度", "home.health.lv0": "良好", "home.health.lv1": "一般", "home.health.lv2": "注意", "home.health.lv3": "需关注",
   "ctx.taskmgr": "打开任务管理器", "ctx.kill": "结束进程", "ctx.folder": "打开所在文件夹",
   "ctx.ev.dns": "对该地址发起 DNS 体检", "ctx.ev.view": "在总览中查看该进程", "ctx.ev.filter": "只看此进程的事件",
   "ctx.ev.copyRemote": "复制远端地址", "ctx.ev.copyDomain": "复制域名",
@@ -145,7 +157,7 @@ const zh: Record<string, string> = {
 };
 
 const en: Record<string, string> = {
-  "nav.overview": "Overview", "nav.destinations": "Traffic", "nav.dns": "DNS Security",
+  "nav.home": "Home", "nav.overview": "Overview", "nav.destinations": "Traffic", "nav.dns": "DNS Security",
   "nav.ports": "Listening Ports", "nav.events": "Event Stream", "nav.blocking": "Blocklist",
   "nav.network": "Network Config", "nav.netcheck": "Network Check", "nav.settings": "Settings",
   "tb.up": "Upload", "tb.down": "Download", "tb.session": "Session totals",
@@ -223,6 +235,8 @@ const en: Record<string, string> = {
   "set.close.hint": "With “Minimize to the system tray”, monitoring keeps running in the background; restore the window from the tray icon at any time.",
   "set.minimize": "Minimize button", "set.minimize.tray": "Hide to the system tray (no taskbar icon)", "set.minimize.taskbar": "Minimize to the taskbar (icon kept)",
   "set.minimize.hint": "With “Hide to the system tray”, minimizing hides the window to the tray; the taskbar mode keeps an icon like a regular program.",
+  "set.rowheight": "Table row height", "set.rowheight.30": "Compact", "set.rowheight.34": "Standard", "set.rowheight.44": "Relaxed",
+  "set.rowheight.hint": "Adjusts the row height of all data tables; long text (such as DNS check verdicts) wraps fully at any setting.",
   "nav.guide": "User Guide",
   "guide.title": "User Guide",
   "guide.sub": "Learn per page: read the summary, then walk the interactive tour",
@@ -262,6 +276,16 @@ const en: Record<string, string> = {
   "ph.title": "This page will move to the new UI in a later release",
   "ph.sub": "Without the --spike argument NetLens still offers the full WPF interface",
   "sort.label": "Sort",
+  "sort.cycle": "Cycle sort direction (asc / desc / none)",
+  // Home dashboard
+  "home.title": "Home", "home.sub": "Everything at a glance — click any card to open that page",
+  "home.risk": "Risk overview", "home.inFocus": "flagged", "home.processes": "processes",
+  "home.traffic": "Live traffic", "home.session": "Session totals",
+  "home.dns": "DNS security", "home.dns.ok": "No hijack signs recently", "home.dns.scanned": "queries sampled",
+  "home.network": "Network", "home.gateway": "Gateway",
+  "home.blocking": "Blocking", "home.blockedRules": "blocked rules", "home.trustedN": "allowed list",
+  "home.events": "Recent events", "home.none": "No events yet",
+  "home.health": "Health", "home.health.lv0": "Good", "home.health.lv1": "Fair", "home.health.lv2": "Attention", "home.health.lv3": "At risk",
   "ctx.taskmgr": "Open Task Manager", "ctx.kill": "End process", "ctx.folder": "Open folder",
   "ctx.ev.dns": "Run DNS check on this target", "ctx.ev.view": "Inspect this process in Overview", "ctx.ev.filter": "Show only this process's events",
   "ctx.ev.copyRemote": "Copy remote address", "ctx.ev.copyDomain": "Copy domain",

@@ -22,6 +22,7 @@ import { initSpark, pushPoint } from "./chart";
 import { initTooltip } from "./tooltip";
 import { initContextGuard } from "./menu";
 import { t, setLang, agLocale } from "./i18n";
+import * as home from "./pages/home";
 import * as overview from "./pages/overview";
 import * as destinations from "./pages/destinations";
 import * as dns from "./pages/dns";
@@ -29,6 +30,7 @@ import * as ports from "./pages/ports";
 import * as events from "./pages/events";
 import * as guide from "./pages/guide";
 import { maybeShowLogoTip, startPageTour } from "./tour";
+import { getRowHeight, setRowHeight } from "./rowheight";
 import * as blocking from "./pages/blocking";
 import * as network from "./pages/network";
 import * as netcheck from "./pages/netcheck";
@@ -36,11 +38,13 @@ import * as settings from "./pages/settings";
 
 type PageModule = { render(root: HTMLElement): void; onSnapshot(s: Snapshot): void };
 const pageModules: Record<string, PageModule> = {
+  home,
   overview, destinations, dns, ports, events, blocking, network, netcheck, settings, guide,
 };
 
 // 16px 线性图标（stroke: currentColor，与文字同色）
 const ICONS: Record<string, string> = {
+  home: '<path d="M2.5 7.5L8 2.5l5.5 5M3.5 6.8v6.7h9V6.8"/><path d="M6.5 13.5v-4h3v4"/>',
   overview: '<rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/>',
   destinations: '<circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2"/>',
   dns: '<path d="M8 1.5l5.5 2.2v3.1c0 3.2-2.3 6-5.5 7.2-3.2-1.2-5.5-4-5.5-7.2V3.7L8 1.5z"/>',
@@ -54,6 +58,7 @@ const ICONS: Record<string, string> = {
 };
 
 const NAV: { id: string; titleKey: string }[] = [
+  { id: "home",         titleKey: "nav.home" },
   { id: "overview",     titleKey: "nav.overview" },
   { id: "destinations", titleKey: "nav.destinations" },
   { id: "dns",          titleKey: "nav.dns" },
@@ -86,7 +91,7 @@ let currentPage = "";
 
 function navigate(force = false): void {
   const raw = location.hash.replace(/^#\//, "");
-  const id = raw.split("?")[0] || "overview";
+  const id = raw.split("?")[0] || "home";
   if (raw.includes("autostart=1")) (window as unknown as { __autostartNetCheck?: boolean }).__autostartNetCheck = true;
   const item = NAV.find((n) => n.id === id) ?? NAV[0];
   if (item.id === currentPage && !force) return;
@@ -276,6 +281,11 @@ onSnapshot((s: Snapshot) => {
   if (s.settings.theme !== lastThemeSetting) {
     lastThemeSetting = s.settings.theme;
     applyTheme(s.settings.theme);
+  }
+  // 行高档位变化：更新基准值并强制重建当前页表格（其余页切换时自然重建；设置页无表格不重建避免打断操作）
+  if (s.settings.rowHeight !== getRowHeight() && [30, 34, 44].includes(s.settings.rowHeight)) {
+    setRowHeight(s.settings.rowHeight);
+    if (currentPage !== "settings") navigate(true);
   }
   applyLanguage(s.settings.language);
   upEl.textContent = fmtSpeed(s.totals.up);
