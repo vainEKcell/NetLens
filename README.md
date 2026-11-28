@@ -48,7 +48,7 @@
 ## 目录结构
 
 ```
-NetWatch/                     仓库根（项目名沿袭旧名，程序现名 NetLens）
+NetWatch/                     仓库根（项目名沿袭旧名，不好改根目录了懒得动了以后再说吧，程序现名 NetLens）
 ├─ src/NetLens/               C# 主程序（WPF + WebView2 混合，.NET 10）
 │  ├─ App.xaml(.cs)           应用入口：单实例/全局异常/数据迁移/托盘创建
 │  ├─ MainWindow.xaml(.cs)    classic WPF 界面（main/beta 分支的界面）
@@ -92,14 +92,14 @@ NetWatch/                     仓库根（项目名沿袭旧名，程序现名 N
 
 ## 构建与运行
 
-### 程序入口（每次更新后的成品位置）
-
+### 程序入口
+程序下载位置中根目录下：
 ```
-S:\ZWorker\NetWatch\src\NetLens\bin\Debug\net10.0-windows\NetLens.exe
+...\NetWatch\src\NetLens\bin\Debug\net10.0-windows\NetLens.exe
 ```
 
 直接启动即为 alpha 新界面（首页）。启动参数：`--spike:页面名` 直达指定页（overview / destinations / dns / ports / events / blocking / network / netcheck / settings / guide）；`--classic` 进入 classic WPF 旧界面。
-
+嫌麻烦不想倒腾启动参数但是更喜欢旧版界面的可以直接找到main分支下0.1.4旧版releases下载使用。实际使用功能没有太大差别（吧）。
 ### 更新流程（改完代码后）
 
 ```powershell
@@ -110,7 +110,7 @@ cd WebUI; npm run build
 dotnet build src/NetLens
 
 # 3. 运行验证
-S:\ZWorker\NetWatch\src\NetLens\bin\Debug\net10.0-windows\NetLens.exe
+ ...\NetWatch\src\NetLens\bin\Debug\net10.0-windows\NetLens.exe
 ```
 
 ### 发布安装包
