@@ -33,12 +33,22 @@ public static class StunClient
         using var udp = new UdpClient(AddressFamily.InterNetwork);
         udp.Client.ReceiveTimeout = 4000;
 
-        // 遍历服务器池：取前两个映射判定端口行为；同时寻找声明 OTHER-ADDRESS 的服务器（RFC 5780）
+        // 遍历服务器池：取前两个映射判定端口行为；同时寻找声明 OTHER-ADDRESS 的服务器（RFC 5780）。
+        // 单个服务器解析失败只跳过该服务器（代理 DNS 覆写环境下个别域名解析失败并不少见），不中断整体体检。
         foreach (var (host, port) in Servers)
         {
             ct.ThrowIfCancellationRequested();
-            var addrs = await Dns.GetHostAddressesAsync(host, ct);
-            var server = addrs.FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork);
+            IPAddress? server;
+            try
+            {
+                var addrs = await Dns.GetHostAddressesAsync(host, ct);
+                server = addrs.FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                Log.Error($"STUN 服务器解析失败：{host}", ex);
+                continue;
+            }
             if (server == null) continue;
 
             var r = await SendBindingProbe(udp, server, port, ct);
@@ -91,6 +101,16 @@ public static class StunClient
     /// 收到来自备用地址的响应 → 过滤更宽松。返回 "A"/"B"/"C"，服务器不支持返回 ""。
     private static async Task<string> ProbeFilteringAsync(UdpClient udp, (IPAddress Ip, int Port) server, (IPAddress, int) other, CancellationToken ct)
     {
+        // 支持性预检：先发一次普通 Binding，确认服务器可从主地址应答。
+        // 收不到（超时/不可达）说明该服务器无法参与 RFC 5780 过滤测试，返回 "" 交给调用方
+        // 兜底为通用 cone，避免把"服务器不支持"误判成端口受限（C 类）。
+        try
+        {
+            if (await SendBindingProbe(udp, server.Ip, server.Port, ct) == null) return "";
+        }
+        catch (OperationCanceledException) { throw; }
+        catch { return ""; }
+
         // Test 1：CHANGE-REQUEST 同时换 IP 和端口；收到响应 = Endpoint-Independent Filtering（NAT A）
         if (await SendChangeRequest(udp, server.Ip, server.Port, 0x06, ct)) return "A";
         // Test 2：仅换端口；收到 = Address-Dependent Filtering（NAT B）；都收不到 = Address- and Port-Dependent（NAT C）

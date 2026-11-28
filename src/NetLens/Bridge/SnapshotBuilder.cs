@@ -80,6 +80,7 @@ public sealed class SnapshotBuilder
                 closeAction = _vm.Settings.CloseAction,
                 minimizeAction = _vm.Settings.MinimizeAction,
                 rowHeight = _vm.Settings.RowHeight,
+                speedUnit = _vm.Settings.SpeedUnit,
                 baselineDays = _vm.Settings.BaselineRetentionDays,
                 evidenceDays = _vm.Settings.EvidenceRetentionDays,
                 evidenceCap = _vm.Settings.EvidenceMaxSizeMB,

@@ -35,6 +35,7 @@ public static class UpdateService
         public long AssetSize { get; set; }
         public int Progress { get; set; }                 // 0-100（下载进度）
         public string PublishedAt { get; set; } = "";
+        public string AssetStamp { get; set; } = "";   // 参与热修复比较的实际时间戳（资产 updated_at 优先）
     }
 
     public static UpdateState Current { get; } = new();
@@ -44,7 +45,7 @@ public static class UpdateService
         get
         {
             var v = Assembly.GetEntryAssembly()?.GetName().Version;
-            return (v is null ? "0.1.5" : $"{v.Major}.{v.Minor}.{v.Build}") + Channel;
+            return (v is null ? "0.2.0" : $"{v.Major}.{v.Minor}.{v.Build}") + Channel;
         }
     }
 
@@ -179,6 +180,7 @@ public static class UpdateService
                 throw new InvalidOperationException("安装包地址非预期主机");
 
             AssetUrl = assetUrl;
+            Current.AssetStamp = assetStamp;
             SetPhase(IsNewerThanCurrent(tag, assetStamp, settings.SeenReleaseStamp) ? "available" : "upToDate");
         }
         catch (Exception ex)
@@ -228,7 +230,7 @@ public static class UpdateService
             }
             if (read > MaxAssetBytes) throw new InvalidOperationException("下载体积超过上限");
             Current.Progress = 100;
-            settings.SeenReleaseStamp = Current.PublishedAt;
+            settings.SeenReleaseStamp = string.IsNullOrEmpty(Current.AssetStamp) ? Current.PublishedAt : Current.AssetStamp;
             settings.Save();
             SetPhase("ready");
         }

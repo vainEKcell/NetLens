@@ -27,13 +27,35 @@ public partial class App : Application
         // 品牌更名（NetWatch→NetLens）：一次性迁移旧数据目录（设置/基线/证据），保证用户数据延续
         MigrateLegacyDataDir();
 
+        // 重启链路：托盘"重启"以 NETLENS_RESTART=1 标记新实例——等旧实例退出后接管互斥体，不再弹"已在运行"
+        var isRestart = Environment.GetEnvironmentVariable("NETLENS_RESTART") == "1";
+        Environment.SetEnvironmentVariable("NETLENS_RESTART", null);
         _mutex = new Mutex(true, "NetLens_SingleInstance", out var fresh);
         if (!fresh)
         {
-            MessageBox.Show(L10n.T("msg.alreadyRunning"), "NetLens",
-                MessageBoxButton.OK, MessageBoxImage.Information);
-            Shutdown();
-            return;
+            if (isRestart)
+            {
+                try
+                {
+                    if (!_mutex.WaitOne(5000))
+                    {
+                        NetLens.Services.Log.Error("重启：等待旧实例退出超时（5s），放弃本次启动", null);
+                        Shutdown();
+                        return;
+                    }
+                }
+                catch (AbandonedMutexException)
+                {
+                    // 旧实例异常退出留下的废弃互斥体：已随异常接管，继续启动
+                }
+            }
+            else
+            {
+                MessageBox.Show(L10n.T("msg.alreadyRunning"), "NetLens",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                Shutdown();
+                return;
+            }
         }
 
         // 语言与主题在 MainWindow 加载前应用，避免闪烁

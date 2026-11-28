@@ -10,7 +10,7 @@
     <AssemblyName>NetLens</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>0.1.5</Version>
+    <Version>0.2.0</Version>
     <Product>NetLens</Product>
     <Description>每进程网络流量实时监控与 DNS 劫持检测分析台</Description>
     <DebugType>embedded</DebugType>
@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\app.ico" Condition="Exists('Assets\app.ico')" />
+    <Resource Include="Assets\crystal.png" Condition="Exists('Assets\crystal.png')" />
   </ItemGroup>
 
   <!-- spike/webui：WebUI 前端产物复制到输出目录（SpikeWindow 从 BaseDirectory\WebUI 加载） -->

@@ -15,6 +15,42 @@ export type TourStep = {
 const copy = (pid: string) => () => navigator.clipboard.writeText(pid);
 
 export const TOUR_GROUPS: Record<string, TourStep[]> = {
+  // ================= 首页（整体面板） =================
+  home: [
+    {
+      page: "home", centered: true,
+      title: { zh: "首页：全局状态一图总览", en: "Home: everything at a glance" },
+      text: {
+        zh: "首页是一个<b>整体式监控面板</b>：顶部实时吞吐柱形图持续滚动记录最近两分钟的上行与下行；下方瓦片与定槽区块对应各功能页面的关键摘要，点击滑出详情面板，面板内可跳转专页。看完这四步就会读首页了。",
+        en: "The home page is a <b>unified monitoring panel</b>: the live throughput chart at the top continuously records the last two minutes of up/down traffic; the tiles and fixed slots below summarize each functional page — click for a detail sheet, with a link to the full page inside. Four quick steps and you can read it.",
+      },
+    },
+    {
+      page: "home", selector: ".home-mirror-wrap",
+      title: { zh: "镜像吞吐柱形图", en: "The mirror throughput chart" },
+      text: {
+        zh: "中轴之上是<b>下行</b>、之下是<b>上行</b>，每秒一根柱、持续向左滚动；柱高按最近两分钟的峰值归一化，左缘刻度就是当前的度量衡（随峰值自动在 KB/s 与 MB/s 间切换）。右上的两个数字是当前瞬时速率。",
+        en: "Above the axis is <b>download</b>, below is <b>upload</b> — one bar per second, scrolling left; bar heights are normalized to the 2-minute peak, and the left-edge scale is the current yardstick (KB/s / MB/s switch automatically). The two figures top-right are the instantaneous rates.",
+      },
+    },
+    {
+      page: "home", selector: ".home-tiles",
+      title: { zh: "指标瓦片", en: "Metric tiles" },
+      text: {
+        zh: "图下六格是当前快照：活动进程数、DNS 解析样本数、会话累计上/下行，以及网卡状态与风险档位。数字实时更新。",
+        en: "The six tiles under the chart are the current snapshot: active processes, DNS samples, session totals up/down, plus adapter status and the risk level — updating live.",
+      },
+    },
+    {
+      page: "home", selector: ".home-guide-entry",
+      title: { zh: "想深入了解？", en: "Want more depth?" },
+      text: {
+        zh: "标题右侧直达<b>使用指南</b>——逐页教程（就像这一段）与概念手册都在那里。首页教程到此结束。",
+        en: "The entry right of the title opens the <b>User Guide</b> — per-page tours (like this one) and concept notes live there. That's the home page!",
+      },
+    },
+  ],
+
   // ================= 新手总教程（首次启动自动开始；轻量覆盖基础使用） =================
   intro: [
     {
@@ -37,8 +73,8 @@ export const TOUR_GROUPS: Record<string, TourStep[]> = {
       page: "overview", selector: "#sidebar",
       title: { zh: "动态菜单", en: "The navigation menu" },
       text: {
-        zh: "侧栏是<b>动态菜单</b>：首页总览全局状态；总览看进程流量；流量去向看远端服务器排行；DNS 安全查劫持；监听端口看对外服务；事件流是实时流水；拦截名单管理防火墙规则；网络配置 / 网络体检查网络本身；设置调整语言与主题；使用指南是详细手册。",
-        en: "The sidebar is the <b>navigation menu</b>: Home gathers global status; Overview for per-process traffic; Traffic for remote rankings; DNS Security for hijack detection; Ports for listening services; Events for the live stream; Blocking for firewall rules; Network / Net check for the network itself; Settings for language and theme; the User Guide is the full manual.",
+        zh: "侧栏是<b>动态菜单</b>：首页总览全局状态；进程页看进程流量；流量去向看远端服务器排行；DNS 安全查劫持；监听端口看对外服务；事件流是实时流水；拦截名单管理防火墙规则；网络配置 / 网络体检查网络本身；设置调整语言与主题；使用指南是详细手册。",
+        en: "The sidebar is the <b>navigation menu</b>: Home gathers global status; Processes for per-process traffic; Traffic for remote rankings; DNS Security for hijack detection; Ports for listening services; Events for the live stream; Blocking for firewall rules; Network / Net check for the network itself; Settings for language and theme; the User Guide is the full manual.",
       },
     },
     {
@@ -67,13 +103,13 @@ export const TOUR_GROUPS: Record<string, TourStep[]> = {
     },
   ],
 
-  // ================= 总览 =================
+  // ================= 进程页 =================
   overview: [
     {
       page: "overview", selector: ".tb-left",
       title: { zh: "顶栏：过滤与搜索", en: "Top bar: filters and search" },
       text: {
-        zh: "「<b>隐藏回环</b>」过滤 127.x 的本机进程间通信——这类流量在总览里占比大但对外无意义；「<b>仅看可疑</b>」只保留未知及以上判定的进程；搜索框实时按进程名、路径与 PID 过滤。三者可叠加使用。",
+        zh: "「<b>隐藏回环</b>」过滤 127.x 的本机进程间通信——这类流量在进程页里占比大但对外无意义；「<b>仅看可疑</b>」只保留未知及以上判定的进程；搜索框实时按进程名、路径与 PID 过滤。三者可叠加使用。",
         en: "“<b>Hide loopback</b>” filters 127.x inter-process traffic — large in volume but meaningless externally; “<b>Only flagged</b>” keeps unknown verdicts and above; the search box live-filters by process name, path, or PID. All three stack.",
       },
     },
@@ -137,8 +173,8 @@ export const TOUR_GROUPS: Record<string, TourStep[]> = {
       page: "destinations", selector: "#page-destinations .ag-root-wrapper",
       title: { zh: "使用建议", en: "How to use it" },
       text: {
-        zh: "识别<b>陌生远端</b>的入口：看到不认识的服务器，先复制地址到威胁情报平台查询，再回到总览找到对应进程做处置。此页是只读视图，不提供操作——处置入口在总览的右键与详情面板。",
-        en: "The entry point for <b>unfamiliar remotes</b>: copy an unknown server's address to a threat-intel service, then go back to Overview to find and handle the owning process. This page is read-only — actions live in Overview's context menu and detail panel.",
+        zh: "识别<b>陌生远端</b>的入口：看到不认识的服务器，先复制地址到威胁情报平台查询，再回到进程页找到对应进程做处置。此页是只读视图，不提供操作——处置入口在进程页的右键与详情面板。",
+        en: "The entry point for <b>unfamiliar remotes</b>: copy an unknown server's address to a threat-intel service, then go back to Processes to find and handle the owning process. This page is read-only — actions live in the Processes context menu and detail panel.",
       },
     },
   ],
@@ -193,8 +229,8 @@ export const TOUR_GROUPS: Record<string, TourStep[]> = {
       page: "ports", selector: "#page-ports .ag-root-wrapper",
       title: { zh: "排查思路", en: "How to triage" },
       text: {
-        zh: "<b>0.0.0.0</b> 绑定表示对全部网卡开放（外部可达），<b>127.0.0.1</b> 仅本机可达。不认识的端口：看进程列归因 → 结合总览详情的路径与签名判断 → 必要时在总览右键处置。",
-        en: "<b>0.0.0.0</b> binds all interfaces (externally reachable), <b>127.0.0.1</b> is local-only. Unknown port: check the owning process → cross-check path and signature in Overview → act via Overview's context menu if needed.",
+        zh: "<b>0.0.0.0</b> 绑定表示对全部网卡开放（外部可达），<b>127.0.0.1</b> 仅本机可达。不认识的端口：看进程列归因 → 结合进程页详情的路径与签名判断 → 必要时在进程页右键处置。",
+        en: "<b>0.0.0.0</b> binds all interfaces (externally reachable), <b>127.0.0.1</b> is local-only. Unknown port: check the owning process → cross-check path and signature in Processes → act via the Processes context menu if needed.",
       },
     },
   ],
@@ -213,8 +249,8 @@ export const TOUR_GROUPS: Record<string, TourStep[]> = {
       page: "events", selector: "#page-events .ag-root-wrapper",
       title: { zh: "右键操作", en: "Right-click actions" },
       text: {
-        zh: "在任意事件行上<b>右键</b>：对该地址发起 <b>DNS 体检</b>（跳转 DNS 安全页自动对比）、在总览中查看该进程、只看此进程的事件、复制远端地址或域名。事件流是“事后追溯”的主入口。",
-        en: "<b>Right-click</b> any event row: run a <b>DNS check</b> on the target (jumps to DNS Security and compares), inspect the process in Overview, filter the stream to this process, copy the remote or domain. The stream is the main “after the fact” entry point.",
+        zh: "在任意事件行上<b>右键</b>：对该地址发起 <b>DNS 体检</b>（跳转 DNS 安全页自动对比）、在进程页查看该进程、只看此进程的事件、复制远端地址或域名。事件流是“事后追溯”的主入口。",
+        en: "<b>Right-click</b> any event row: run a <b>DNS check</b> on the target (jumps to DNS Security and compares), inspect the process in Processes, filter the stream to this process, copy the remote or domain. The stream is the main “after the fact” entry point.",
       },
       onEnter: () => document.querySelector("#page-events .ag-row")?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, clientX: 620, clientY: 380 })),
       onExit: () => document.querySelector(".nw-context-menu")?.classList.remove("open"),
@@ -235,8 +271,8 @@ export const TOUR_GROUPS: Record<string, TourStep[]> = {
       page: "blocking", selector: "#page-blocking .ag-root-wrapper",
       title: { zh: "拦截规则管理", en: "Blocking rules" },
       text: {
-        zh: "被「禁止联网」的程序集中在此：每条对应一条 <b>Windows 防火墙出站规则</b>（规则名带 <b>NetLens Block</b> 前缀，便于识别与审计），显示拦截状态。处置的入口在总览右键，管理的入口在这里。",
-        en: "Programs blocked via “block network access” are collected here: one <b>Windows Firewall outbound rule</b> each (NetLens Block prefix for identification) with its state. Actions originate in Overview; management lives here.",
+        zh: "被「禁止联网」的程序集中在此：每条对应一条 <b>Windows 防火墙出站规则</b>（规则名带 <b>NetLens Block</b> 前缀，便于识别与审计），显示拦截状态。处置的入口在进程页右键，管理的入口在这里。",
+        en: "Programs blocked via “block network access” are collected here: one <b>Windows Firewall outbound rule</b> each (NetLens Block prefix for identification) with its state. Actions originate in Processes; management lives here.",
       },
     },
     {

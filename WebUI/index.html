@@ -39,8 +39,18 @@
         <span class="label" id="lbl-session">会话累计</span>
         <span class="value small" id="tb-session">—</span>
       </div>
-      <!-- 曲线固定宽度：不受左侧数字长短影响 -->
-      <div id="spark"><canvas id="spark-canvas" width="260" height="44"></canvas></div>
+      <!-- 曲线固定宽度：不受左侧数字长短影响；嵌入顶栏（无边框底板），竖线分隔；尺度只在首页 -->
+      <div id="spark">
+        <svg viewBox="0 0 600 80" preserveAspectRatio="none">
+          <g class="mini-grid">
+            <line x1="0" y1="4" x2="600" y2="4"/>
+            <line x1="0" y1="76" x2="600" y2="76"/>
+          </g>
+          <line x1="0" y1="40" x2="600" y2="40" class="mini-axis"/>
+          <path id="mini-down" class="mini-down"/>
+          <path id="mini-up" class="mini-up"/>
+        </svg>
+      </div>
     </header>
     <div id="body">
       <aside id="sidebar">

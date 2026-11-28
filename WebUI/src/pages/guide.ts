@@ -25,7 +25,13 @@ type Content = { paras?: string[]; list?: string[]; concepts?: { term: string; e
 
 const ZH: Record<string, Content> = {
   home: {
-    paras: ["首页是全局状态总集：风险概览、实时流量、DNS 安全、网络、拦截名单与最近事件六张状态卡。点击任意卡片进入对应页面深入了解；选中的页永远在侧栏以满宽书签标识。"],
+    paras: ["首页是一个整体式监控面板：顶部实时吞吐柱形图持续记录最近两分钟的上行与下行，左缘刻度即当前度量衡；中部六格瓦片是实时快照——纯指标四格只显示数字，网络与风险概览点击后从右缘滑出详情面板；下方三列定槽是 DNS 安全、流量去向与最近事件（最新在前），底部为拦截名单，点击后从底边提拉详情面板；面板标题右侧的链接可进入对应专页。"],
+    concepts: [
+      { term: "镜像吞吐图", expl: "中轴之上为下行、之下为上行，每秒一根柱、持续向左滚动；柱高按最近两分钟的峰值归一化，左缘刻度即当前度量衡（随峰值在 KB/s 与 MB/s 间自动切换）。" },
+      { term: "健康度评估", expl: "总体状态由风险进程数量与 DNS 告警数量加权计算，划分为四档：运行良好 / 基本正常 / 值得留意 / 存在问题。该指标用于快速判断当前网络环境是否需要进一步排查。" },
+      { term: "定槽与联动", expl: "每个区块对应一个功能页面的关键摘要（最近告警、TOP 远端、拦截条目等），行数与高度固定，版式不随数据量变化；点击滑出详情面板——上半区从右缘滑入、下半区从底部提拉，面板内看完即收，标题右侧链接跳转专页。顶栏右侧的迷你吞吐柱与首页共用同一数据源。" },
+    ],
+    tour: true,
   },
   overview: {
     paras: ["每一行是一个进程：实时速率与累计流量，每秒刷新。左键点行看详情（证据与处置都在里面），右键呼出处置菜单——左键只「查看」，右键才「动手」。"],
@@ -81,8 +87,17 @@ const ZH: Record<string, Content> = {
 };
 
 const EN: Record<string, Content> = {
+  home: {
+    paras: ["The home page is a unified monitoring panel: the live throughput chart at the top records the last two minutes of up/down traffic, with the left-edge scale as the current yardstick; the six tiles below are live snapshots — the four metric tiles show plain figures, Network and Risk slide out a detail panel from the right edge when clicked; beneath them three fixed slots summarize DNS security, traffic destinations and recent events (newest first), and the blocking block sits at the bottom — clicking any of them pulls up a detail sheet from the bottom edge; the link at a sheet's title opens the full page."],
+    concepts: [
+      { term: "Mirror chart", expl: "Above the axis is download, below is upload — one bar per second, scrolling left; bar heights are normalized to the 2-minute peak, and the left-edge scale switches automatically between KB/s and MB/s." },
+      { term: "Health level", expl: "Computed from risky process count and DNS alert count: All good / Mostly fine / Worth a look / Needs action — a quick verdict on whether today's network needs a closer look." },
+      { term: "Fixed slots", expl: "Each slot summarizes its functional page (latest alerts, top remotes, blocked entries) with a fixed row count, so the layout never shifts with data volume; clicking slides out a detail sheet — upper tiles from the right edge, lower slots from the bottom — and the link in the sheet title opens the full page. The mini mirror chart in the top bar shares the same data source as this page." },
+    ],
+    tour: true,
+  },
   overview: {
-    paras: ["Overview is where the app lives: per-process live upload/download rates and totals, refreshed every second. Click any row to slide out the detail overlay (path, signature, parent, command line, risk reasons, actions); right-click a row for the action menu."],
+    paras: ["The Processes page is where the app lives: per-process live upload/download rates and totals, refreshed every second. Click any row to slide out the detail overlay (path, signature, parent, command line, risk reasons, actions); right-click a row for the action menu."],
     concepts: [
       { term: "Four verdict tiers", expl: "Normal = valid signature, no suspicious evidence. Unknown = not enough information. Notable = suspicious evidence present (unsigned in a temp dir, abnormally large uploads). High risk = multiple strong signals (masqueraded system name, invalid signature). Verdicts are hints, not diagnoses — every one carries evidence and a false-positive note in the detail panel." },
       { term: "Context menu", expl: "Open Task Manager / End process / Open folder / Block network access (a Windows Firewall rule, reversible) / Inspect in details / Copy PID." },

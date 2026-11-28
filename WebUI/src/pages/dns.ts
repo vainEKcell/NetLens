@@ -7,6 +7,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
 let streamApi: GridApi | null = null;
 let dohApi: GridApi | null = null;
+let lastDohSig = ""; // 体检结果签名：无变化时跳过 rowData 替换（防每秒全量重排）
 type GridApi = ReturnType<typeof createGrid>;
 
 const streamCols: ColDef[] = [
@@ -86,10 +87,13 @@ export function render(root: HTMLElement): void {
   dohApi = createGrid(document.getElementById("doh-grid")!, {
     rowHeight: getRowHeight(),
     columnDefs: dohCols, rowData: [],
-    defaultColDef: { sortable: false, resizable: true },
+    defaultColDef: { sortable: true, resizable: true },
+    // 按域名稳定行标识：快照增量替换时 AG Grid 走 diff 更新（保持滚动与排序位置，不整表重排）
+    getRowId: (p) => String(p.data.Domain),
     getLocaleText: (p: { key: string; defaultValue: string }) => { const l = agLocale(); return l[p.key] ?? p.defaultValue; },
     suppressCellFocus: true,
   } as GridOptions);
+  lastDohSig = ""; // 页面重建（grid 为空）：强制下一次快照填充结果
 
   const sel = document.getElementById("doh-provider") as HTMLSelectElement;
   const sources: { i: number; label: string; group: string }[] = [
@@ -156,7 +160,13 @@ export function onSnapshot(s: Snapshot): void {
   if (winEl.textContent !== s.dns.winhttp) winEl.textContent = s.dns.winhttp;
 
   streamApi?.setGridOption("rowData", s.dns.stream.map((r, i) => ({ ...r, __i: i })));
-  dohApi?.setGridOption("rowData", s.dns.doh.results);
+  // DNS 体检结果：带签名变化检测——无变化跳过 rowData 替换，避免每秒全量重排（滚动/排序位置跳动）
+  const dohRows = s.dns.doh.results;
+  const dohSig = `${dohRows.length}|${dohRows.map((r) => `${r.Domain}:${r.RiskByte}`).join(",")}`;
+  if (dohSig !== lastDohSig) {
+    lastDohSig = dohSig;
+    dohApi?.setGridOption("rowData", dohRows);
+  }
 
   const statusEl = document.getElementById("doh-status")!;
   if (statusEl.textContent !== s.dns.doh.status) statusEl.textContent = s.dns.doh.status;

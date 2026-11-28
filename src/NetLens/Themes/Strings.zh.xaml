@@ -317,6 +317,7 @@
 
     <sys:String x:Key="doh.idle">体检未运行。点击后向所选公共 DoH 发起少量查询做交叉比对（主动联网功能，仅在您点击时发生）。</sys:String>
     <sys:String x:Key="doh.fail">体检失败：{0}</sys:String>
+    <sys:String x:Key="doh.noDomains">请先填写至少一个探测域名。</sys:String>
     <sys:String x:Key="doh.running">体检中…</sys:String>
     <sys:String x:Key="doh.trying">正在尝试参考源：{0}…</sys:String>
     <sys:String x:Key="dns.ali2">阿里公共 DNS（223.6.6.6）</sys:String>
@@ -399,6 +400,7 @@
     <sys:String x:Key="msg.ok">确定</sys:String>
     <sys:String x:Key="dlg.csvFilter">CSV 文件 (*.csv)|*.csv</sys:String>
     <sys:String x:Key="tray.show">显示主界面</sys:String>
+    <sys:String x:Key="tray.restart">重启</sys:String>
     <sys:String x:Key="tray.exit">退出</sys:String>
     <sys:String x:Key="cdlg.title">关闭 NetLens</sys:String>
     <sys:String x:Key="cdlg.ask">要退出 NetLens，还是最小化到系统托盘继续监控？</sys:String>

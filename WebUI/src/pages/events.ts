@@ -85,8 +85,8 @@ export function render(root: HTMLElement): void {
   const toolbar = document.getElementById("ev-grid-toolbar") as HTMLElement;
   mountSortControl(toolbar, api, [
     { key: "__i", label: t("ev.col.time") },
-    { key: "Process", label: t("ev.col.process") },
-    { key: "BytesText", label: t("ev.col.bytes") },
+    { key: "process", label: t("ev.col.process") },
+    { key: "bytes", label: t("ev.col.bytes") },
   ], "__i", "desc");
   (document.getElementById("ev-clear-filter") as HTMLButtonElement).onclick = () =>
     sendCommand("filterEventsByPid", { pid: 0 });

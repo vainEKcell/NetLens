@@ -889,7 +889,7 @@ public sealed class MainViewModel : VmBase, IDisposable
         NatText = "…"; NatExternal = ""; NatDetailText = ""; LinkTypeText = "";
         WifiSignalText = ""; WifiSsidText = "";
         SpeedDownText = ""; SpeedUpText = ""; SpeedNodeText = ""; SpeedTierText = ""; SpeedProgressText = "";
-        CheckVerdictText = L10n.T("ncv.running"); CheckVerdictBrush = UiBrushes.Dim;
+        CheckVerdictText = L10n.T("ncv.running"); CheckVerdictBrush = UiBrushes.Dim; CheckVerdictClass = "";
         CheckAdvices.Clear(); PingRows.Clear(); ScenarioRows.Clear();
         RaiseAll(nameof(CheckRunning), nameof(CheckProgressText), nameof(NatText), nameof(NatExternal),
             nameof(NatDetailText), nameof(LinkTypeText), nameof(CheckVerdictText), nameof(CheckVerdictBrush),
@@ -1044,7 +1044,11 @@ public sealed class MainViewModel : VmBase, IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            MessageBox.Show(L10n.T("ncv.fail", ex.Message), "NetLens", MessageBoxButton.OK, MessageBoxImage.Error);
+            // 体检失败改为页面内提示（原模态弹窗打断操作；解析类错误在代理/DNS 覆写环境下并不少见）
+            CheckVerdictText = L10n.T("ncv.fail", ex.Message);
+            CheckVerdictBrush = UiBrushes.Amber;
+            CheckVerdictClass = "st-fair";
+            RaiseAll(nameof(CheckVerdictText), nameof(CheckVerdictBrush));
         }
         finally
         {

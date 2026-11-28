@@ -318,6 +318,7 @@
 
     <sys:String x:Key="doh.idle">Check not run. Sends a few queries to the selected public DoH for cross-validation (a user-triggered outbound feature).</sys:String>
     <sys:String x:Key="doh.fail">Check failed: {0}</sys:String>
+    <sys:String x:Key="doh.noDomains">Enter at least one probe domain first.</sys:String>
     <sys:String x:Key="doh.running">Checking…</sys:String>
     <sys:String x:Key="doh.trying">Trying reference source: {0}…</sys:String>
     <sys:String x:Key="dns.ali2">Aliyun Public DNS (223.6.6.6)</sys:String>
@@ -413,6 +414,7 @@
     <sys:String x:Key="msg.ok">OK</sys:String>
     <sys:String x:Key="dlg.csvFilter">CSV files (*.csv)|*.csv</sys:String>
     <sys:String x:Key="tray.show">Show main window</sys:String>
+    <sys:String x:Key="tray.restart">Restart</sys:String>
     <sys:String x:Key="tray.exit">Exit</sys:String>
     <sys:String x:Key="cdlg.title">Close NetLens</sys:String>
     <sys:String x:Key="cdlg.ask">Exit NetLens, or minimize to the system tray and keep monitoring?</sys:String>

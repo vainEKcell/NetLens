@@ -1,4 +1,5 @@
 // C# ⇄ WebUI 唯一通道（与 src/NetLens/Bridge/UiBridge.cs、SnapshotBuilder.cs 对应）
+import { getSpeedUnit } from "./ratebuf";
 
 export interface OverviewRow {
   pid: number;
@@ -144,6 +145,7 @@ export interface Snapshot {
   };
   settings: {
     language: string; theme: string; closeAction: string; minimizeAction: string; rowHeight: number;
+    speedUnit: string;
     baselineDays: number; evidenceDays: number; evidenceCap: number;
     baselinePaused: boolean; storageInfo: string; auditEnabled: boolean;
     hideLoopback: boolean; onlyFlagged: boolean; searchText: string;
@@ -173,6 +175,18 @@ export function latestSnapshot(): Snapshot | null {
 }
 
 export function fmtSpeed(bytesPerSec: number): string {
+  const unit = getSpeedUnit();
+  if (unit === "mbps") {
+    const bits = bytesPerSec * 8;
+    if (bits >= 1_000_000) return `${(bits / 1_000_000).toFixed(1)} Mbps`;
+    if (bits >= 1000) return `${(bits / 1000).toFixed(bits < 10_000 ? 1 : 0)} Kbps`;
+    return `${Math.max(0, Math.round(bits))} bps`;
+  }
+  if (unit === "mbs") {
+    return bytesPerSec >= 1_000_000
+      ? `${(bytesPerSec / 1_000_000).toFixed(1)} MB/s`
+      : `${(bytesPerSec / 1_000_000).toFixed(2)} MB/s`;
+  }
   const u = ["B/s", "KB/s", "MB/s", "GB/s"];
   let v = bytesPerSec;
   let i = 0;

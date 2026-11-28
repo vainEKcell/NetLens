@@ -8,5 +8,5 @@ export function getRowHeight(): number {
 
 export function setRowHeight(n: number): void {
   current = n;
-  document.documentElement.style.setProperty("--ag-row-height", `${n}px`);
+  document.documentElement.style.setProperty("--nl-row-height", `${n}px`);
 }

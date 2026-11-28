@@ -162,6 +162,10 @@ public sealed class UiBridge
                     _vm.Settings.RowHeight = root.GetProperty("value").GetInt32();
                     _vm.Settings.Save();
                     break;
+                case "setSpeedUnit":
+                    _vm.Settings.SpeedUnit = root.GetProperty("value").GetString() ?? "auto";
+                    _vm.Settings.Save();
+                    break;
                 case "setBaselineDays":
                     _vm.SetBaselineRetention(root.GetProperty("value").GetInt32());
                     break;

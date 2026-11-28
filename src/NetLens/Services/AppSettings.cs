@@ -30,6 +30,9 @@ public sealed class AppSettings
     /// 表格行高档位（px）：30 紧凑 / 34 标准 / 44 宽松
     public int RowHeight { get; set; } = 34;
 
+    /// 速率显示单位：auto=B/s→GB/s 自适应（字节）；mbs=固定 MB/s；mbps=固定 Mbps（比特，×8 换算）
+    public string SpeedUnit { get; set; } = "auto";
+
     /// 用户允许名单（SoftwareIdentity 键）。处置层：用户的信任决定优先于引擎判定。
     public List<string> TrustedIdentityKeys { get; set; } = new();
     /// 允许名单的展示名（键 → 名称）

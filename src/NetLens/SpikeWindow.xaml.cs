@@ -205,6 +205,13 @@ public partial class SpikeWindow : Window
     /// Hide/Show 往返（托盘恢复）后 WebView2 偶发不重绘（组合内容停留于挂起帧）；
     /// 先做控件可见性往返（同步到浏览器控制器的 IsVisible，通知渲染恢复输出），
     /// 再强制一次实际布局变化触发 Chrome 子窗口重排，最后恢复原边距。
+    /// 托盘/外部入口的前端页导航：hash 路由切换（页面切换动效由前端接管），WebView2 未就绪时静默忽略
+    public void NavigateToPage(string page)
+    {
+        try { Web.CoreWebView2.ExecuteScriptAsync("location.hash='#/" + page + "';"); }
+        catch { /* 初始化未完成时忽略 */ }
+    }
+
     public void PokeRender()
     {
         Dispatcher.Invoke(() =>
